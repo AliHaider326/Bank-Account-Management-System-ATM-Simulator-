@@ -2,7 +2,11 @@
 # Requires Python 3.8 or newer.
 #
 # No external packages are needed. The program only uses Python's
-# built-in modules: json, os, sys, math, getpass, datetime.
+# built-in modules: json, os, sys, math, getpass, hashlib, hmac, secrets,
+# textwrap, datetime, time, tkinter.
+# (tkinter comes with Python on Windows/macOS; on some Linux systems:
+#  sudo apt install python3-tk)
 #
 # So there is nothing to "pip install" - just run:
-#     python Source_Code/main.py
+#     python Source_Code/main.py              (GUI)
+#     python Source_Code/main.py --console    (console)

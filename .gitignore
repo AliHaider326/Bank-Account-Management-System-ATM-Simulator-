@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 *.tmp
 *.bak
+# Created automatically when the program runs
+Source_Code/admin_config.json
+Source_Code/audit_log.json
+Source_Code/display_settings.json
+Source_Code/exports/
