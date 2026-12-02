@@ -6,9 +6,14 @@
 |---|---|
 | Date executed | 2026-11-30 |
 | Environment | Windows 11, Python 3.13.7 |
-| Program tested | `Source_Code/main.py` (final version) |
-| Method | `python Testing/run_tests.py` |
-| Result | **44 of 44 tests passed** |
+| Program tested | `Source_Code/main.py` (console: `main.py --console`) and `Source_Code/gui.py` (GUI) |
+| Method | `python Testing/run_tests.py` (console) and `python Testing/run_gui_tests.py` (GUI) |
+| Result | **54 of 54 console tests passed**, **38 of 38 GUI tests passed** (re-run 2026-12-03 after adding the professional-practice features) |
+
+**Note on menu numbers:** the console menus gained new options, so the inputs below use the
+new numbers: main menu `4` = About & Ethics and `5` = Exit; customer `7` = Download My Data and
+`8` = Logout; admin `7`–`10` = new reports/settings and `11` = Exit. Opening an account now also
+asks `Y` to the Terms & Privacy Notice. PIN checks compare against the stored salted hash.
 
 **How the test script works:** `run_tests.py` copies `main.py` into a temporary folder. Your real `accounts.json` and `transactions.json` are never touched. The script then starts the program and types the inputs listed below for it, one line at a time, just as a person would at the keyboard. After each run it checks two things:
 
@@ -85,6 +90,75 @@ The tests run in order and build on each other. For example, TC09 deposits into 
 
 ---
 
+## Professional-practice features (console, `run_tests.py`)
+
+| Test ID | Feature | Input | Expected | Actual result | Pass/Fail |
+|---|---|---|---|---|---|
+| TC45 | PINs stored as salted hashes | Inspect accounts.json | No plain-text `pin`; PBKDF2 hash that verifies | No `pin` field; every account has a salted hash | PASS |
+| TC46 | Old plain-text PIN upgraded | accounts.json with `"pin": "5678"` | Converted on start-up; login works | Converted; login OK; `PINS_HASHED` in audit log | PASS |
+| TC47 | Refuse Terms & Privacy Notice | Valid details, answer `N` | Account not created | Notice shown; no account created | PASS |
+| TC48 | Consent recorded | Accounts from TC01/TC03 | Terms version + time saved | `consent` stored with version 1.0 | PASS |
+| TC49 | Suspicious activity report | Deposit 60,000 + 3 quick transfers, admin `7` | Large transaction and rapid transfers flagged | Both HIGH alerts listed | PASS |
+| TC50 | Financial statements | Admin `8` | Balance sheet balances | BALANCED; income and cash flow shown | PASS |
+| TC51 | Download my data | Customer `7` | JSON file with own data, no PIN | `exports/my_data_100002_*.json`, no PIN | PASS |
+| TC52 | Change admin password | `short` then `newpass99`; log in again | Weak refused; new works; old rejected; hashed | As expected; config holds only a hash | PASS |
+| TC53 | Audit log | Inspect audit_log.json | 9 event types recorded | All 9 types present | PASS |
+| TC54 | About & Ethics | Main menu `4` | Codes, privacy notice, limitations, licence | All sections shown | PASS |
+
+---
+
+## GUI tests (`run_gui_tests.py`)
+
+The GUI and the console version call the **same** rule functions in `main.py`
+(for example `check_withdrawal`, `apply_transfer`, `try_customer_pin`), so every
+console test above also describes how the GUI behaves. `run_gui_tests.py`
+additionally opens the real window on a temporary copy of the data, fills in the
+boxes and presses the buttons in code, answers confirmation windows
+automatically, and checks both the screen and the saved JSON files.
+
+| Test ID | What is checked | Expected | Pass/Fail |
+|---|---|---|---|
+| GUI01 | Typing an invalid name, deposit and PIN on Create Account | Red messages appear while typing | PASS |
+| GUI02 | Create account `zara   malik`, deposit `1,500`, PIN 4321 | Account created as "Zara Malik" with PKR 1,500.00 | PASS |
+| GUI03 | Wrong PIN on login | "Incorrect PIN. Attempts remaining: 2" | PASS |
+| GUI04 | Badly typed PIN (`12`) | "This try was not counted"; counter unchanged | PASS |
+| GUI05 | Correct PIN | Dashboard opens; failed attempts reset to 0 | PASS |
+| GUI06 | Deposit preview for `2,000` | Summary shows the new balance before confirming | PASS |
+| GUI07 | Deposit 2,000 | Balance saved; balance in the top bar updates | PASS |
+| GUI08 | Withdraw more than the balance | "Insufficient balance" shown while typing | PASS |
+| GUI09 | Withdraw 1,000 | Balance decreases and is saved | PASS |
+| GUI10 | Transfer to own account | Refused | PASS |
+| GUI11 | Type recipient 100002 | Recipient name "Sara Khan" appears | PASS |
+| GUI12 | Transfer amount + fee above balance | Refused | PASS |
+| GUI13 | Transfer, then click Cancel in the confirmation window | No balance changes | PASS |
+| GUI14 | Transfer 500 and confirm | Sender −520, recipient +500 | PASS |
+| GUI15 | Mini statement | Last 5 transactions listed | PASS |
+| GUI16 | Change PIN with wrong current PIN | Refused | PASS |
+| GUI17 | Change PIN 4321 → 2468 | PIN changed | PASS |
+| GUI18 | Logout (confirm) | Back to the welcome screen | PASS |
+| GUI19 | Three wrong PINs | Account locked; Log In button disabled | PASS |
+| GUI20 | Admin login with wrong password | "Attempts remaining: 2" | PASS |
+| GUI21 | Admin login admin / admin123 | Admin dashboard opens | PASS |
+| GUI22 | Search "sara" on All Accounts | Table filtered to 100002 | PASS |
+| GUI23 | Search Account page for 100002 | Details shown | PASS |
+| GUI24 | Open Total Accounts, Total Money, Transaction Report pages | Open without errors | PASS |
+| GUI25 | Unlock an active account | "already ACTIVE. Nothing to unlock." | PASS |
+| GUI26 | Unlock locked account 100002 | Unlocked; failed attempts reset to 0 | PASS |
+| GUI27 | No activity for the idle time | Logged out automatically | PASS |
+| GUI28 | Saved files after all GUI actions | Balances, PIN and unlock saved; no duplicate IDs | PASS |
+| GUI29 | Create account without ticking the consent box | Account not opened; message shown | PASS |
+| GUI30 | Download My Data | File saved to exports; no PIN hash inside | PASS |
+| GUI31 | Suspicious Activity page with a locked account | "Account locked" alert listed | PASS |
+| GUI32 | Financial Statements page | Balance sheet balances | PASS |
+| GUI33 | Audit Log page | Admin logins, failures, locks and record views listed | PASS |
+| GUI34 | Change Admin Password | Weak password refused; strong one works; old one rejected | PASS |
+| GUI35 | About & Ethics screen | Every code-of-conduct mapping shown | PASS |
+| GUI36 | Larger text | All fonts enlarge; choice saved | PASS |
+| GUI37 | High contrast | Black-on-white colours applied | PASS |
+| GUI38 | Turn both settings off | Normal fonts and colours restored | PASS |
+
+---
+
 ## Manual check (fill in by hand before submission / viva)
 
 Repeat these by hand in a real terminal. Fill in "Actual result" only after you have done each one yourselves.
@@ -97,3 +171,9 @@ Repeat these by hand in a real terminal. Fill in "Actual result" only after you 
 | M04 | Enter 3 wrong PINs for 100002 | Account locked | | |
 | M05 | Admin (admin / admin123) → Unlock 100002 | Customer can log in again | | |
 | M06 | Close the program, start it again, check balance | Same balance as before closing | | |
+| M07 | GUI: on Transfer, type 100002 and 500 | Recipient name and total deduction appear before confirming | | |
+| M08 | GUI: leave a dashboard open for 3 minutes | Logged out automatically | | |
+| M09 | Create an account in the GUI, then log in with `python main.py --console` | Same account works in both versions | | |
+| M10 | Open accounts.json in Notepad | No PIN can be read (only `pin_hash` values) | | |
+| M11 | Admin: unlock an account, then open Audit Log | The unlock appears with date and time | | |
+| M12 | Click "A+ Larger text" and "High contrast" | Whole program becomes larger / higher contrast | | |
