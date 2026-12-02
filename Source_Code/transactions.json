@@ -1,0 +1,38 @@
+[
+    {
+        "transaction_id": "TXN-00001",
+        "account_number": "100001",
+        "type": "ACCOUNT_CREATED",
+        "amount": 25000.0,
+        "date": "2026-11-30",
+        "time": "15:21:17",
+        "status": "SUCCESS",
+        "description": "Opening deposit",
+        "balance_before": 0.0,
+        "balance_after": 25000.0
+    },
+    {
+        "transaction_id": "TXN-00002",
+        "account_number": "100002",
+        "type": "ACCOUNT_CREATED",
+        "amount": 10000.0,
+        "date": "2026-11-30",
+        "time": "15:21:17",
+        "status": "SUCCESS",
+        "description": "Opening deposit",
+        "balance_before": 0.0,
+        "balance_after": 10000.0
+    },
+    {
+        "transaction_id": "TXN-00003",
+        "account_number": "100003",
+        "type": "ACCOUNT_CREATED",
+        "amount": 1000.0,
+        "date": "2026-11-30",
+        "time": "15:33:00",
+        "status": "SUCCESS",
+        "description": "Opening deposit",
+        "balance_before": 0.0,
+        "balance_after": 1000.0
+    }
+]
