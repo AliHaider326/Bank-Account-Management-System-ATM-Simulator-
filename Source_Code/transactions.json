@@ -34,5 +34,113 @@
         "description": "Opening deposit",
         "balance_before": 0.0,
         "balance_after": 1000.0
+    },
+    {
+        "transaction_id": "TXN-00004",
+        "account_number": "100004",
+        "type": "ACCOUNT_CREATED",
+        "amount": 10000.0,
+        "date": "2026-12-03",
+        "time": "01:05:24",
+        "status": "SUCCESS",
+        "description": "Opening deposit",
+        "balance_before": 0.0,
+        "balance_after": 10000.0
+    },
+    {
+        "transaction_id": "TXN-00005",
+        "account_number": "100005",
+        "type": "ACCOUNT_CREATED",
+        "amount": 5000.0,
+        "date": "2026-12-03",
+        "time": "01:07:04",
+        "status": "SUCCESS",
+        "description": "Opening deposit",
+        "balance_before": 0.0,
+        "balance_after": 5000.0
+    },
+    {
+        "transaction_id": "TXN-00006",
+        "account_number": "100004",
+        "type": "TRANSFER_SENT",
+        "amount": 2000.0,
+        "date": "2026-12-03",
+        "time": "01:07:52",
+        "status": "SUCCESS",
+        "description": "Transfer to 100005",
+        "balance_before": 10000.0,
+        "balance_after": 8000.0
+    },
+    {
+        "transaction_id": "TXN-00007",
+        "account_number": "100004",
+        "type": "TRANSFER_FEE",
+        "amount": 20,
+        "date": "2026-12-03",
+        "time": "01:07:52",
+        "status": "SUCCESS",
+        "description": "Fee for TXN-00006",
+        "balance_before": 8000.0,
+        "balance_after": 7980.0
+    },
+    {
+        "transaction_id": "TXN-00008",
+        "account_number": "100005",
+        "type": "TRANSFER_RECEIVED",
+        "amount": 2000.0,
+        "date": "2026-12-03",
+        "time": "01:07:52",
+        "status": "SUCCESS",
+        "description": "Transfer from 100004 (ref TXN-00006)",
+        "balance_before": 5000.0,
+        "balance_after": 7000.0
+    },
+    {
+        "transaction_id": "TXN-00009",
+        "account_number": "100004",
+        "type": "DEPOSIT",
+        "amount": 3000.0,
+        "date": "2026-12-03",
+        "time": "01:08:13",
+        "status": "SUCCESS",
+        "description": "Cash deposit",
+        "balance_before": 7980.0,
+        "balance_after": 10980.0
+    },
+    {
+        "transaction_id": "TXN-00010",
+        "account_number": "100004",
+        "type": "WITHDRAWAL",
+        "amount": 1000.0,
+        "date": "2026-12-03",
+        "time": "01:08:27",
+        "status": "SUCCESS",
+        "description": "Cash withdrawal",
+        "balance_before": 10980.0,
+        "balance_after": 9980.0
+    },
+    {
+        "transaction_id": "TXN-00011",
+        "account_number": "100006",
+        "type": "ACCOUNT_CREATED",
+        "amount": 8000.0,
+        "date": "2026-12-03",
+        "time": "01:11:01",
+        "status": "SUCCESS",
+        "description": "Opening deposit",
+        "balance_before": 0.0,
+        "balance_after": 8000.0
+    },
+    {
+        "transaction_id": "TXN-00012",
+        "account_number": "100004",
+        "type": "DEPOSIT",
+        "amount": 60000.0,
+        "date": "2026-12-03",
+        "time": "02:59:02",
+        "status": "SUCCESS",
+        "description": "Cash deposit",
+        "balance_before": 9980.0,
+        "balance_after": 69980.0
     }
 ]

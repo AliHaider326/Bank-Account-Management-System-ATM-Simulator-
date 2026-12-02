@@ -1,7 +1,7 @@
 {
     "100001": {
         "name": "Ali Ahmed",
-        "pin": "1234",
+        "pin_hash": "pbkdf2_sha256$100000$447586c4742a86a021f076ee3e8fa16d$d7438ae55c0fcf8c918968c0796e792c8961f4b7ac0ae6c78aaed9dc6bf60b12",
         "balance": 25000.0,
         "is_locked": false,
         "failed_attempts": 0,
@@ -12,7 +12,7 @@
     },
     "100002": {
         "name": "Sara Khan",
-        "pin": "5678",
+        "pin_hash": "pbkdf2_sha256$100000$19116d630d4db715b9884918c6cf7f11$9b5306ab24c82e5ece0deaa3ed4906e01e7dca447bd22349d9aa7bf4c777f80a",
         "balance": 10000.0,
         "is_locked": false,
         "failed_attempts": 0,
@@ -23,7 +23,7 @@
     },
     "100003": {
         "name": "Syed Ali Haider Baqri",
-        "pin": "1234",
+        "pin_hash": "pbkdf2_sha256$100000$a8a737f17a02d4e31645f2cfcd3102f3$c4314790eccc3bc9b9f500a2c3f30e806875e5312262ea5b07f96c85c24dddbb",
         "balance": 1000.0,
         "is_locked": false,
         "failed_attempts": 0,
@@ -31,5 +31,44 @@
             "TXN-00003"
         ],
         "created_at": "2026-11-30 15:33:00"
+    },
+    "100004": {
+        "name": "Syed Ali Haider Baqri",
+        "pin_hash": "pbkdf2_sha256$100000$5f52d7ff12fc6707ee8bc72de8b6c903$036e7dbd7d53d90060078a1806c7a89bf5df81e10e926dde6eb8f825a31678ec",
+        "balance": 69980.0,
+        "is_locked": false,
+        "failed_attempts": 0,
+        "transactions": [
+            "TXN-00004",
+            "TXN-00006",
+            "TXN-00007",
+            "TXN-00009",
+            "TXN-00010",
+            "TXN-00012"
+        ],
+        "created_at": "2026-12-03 01:05:24"
+    },
+    "100005": {
+        "name": "Syed Muhammad Rayyan",
+        "pin_hash": "pbkdf2_sha256$100000$2368f5ac72823421a7b6a08fcdffc4cb$9fd12d23677f206301e437fa9b0c896b73788ad99ab5ce3f13e11decb552c8f1",
+        "balance": 7000.0,
+        "is_locked": false,
+        "failed_attempts": 0,
+        "transactions": [
+            "TXN-00005",
+            "TXN-00008"
+        ],
+        "created_at": "2026-12-03 01:07:04"
+    },
+    "100006": {
+        "name": "Muhammad Zohib",
+        "pin_hash": "pbkdf2_sha256$100000$4b451aee83440cdfa96dccee42202561$6dda97e51253905e3f2fc1acb4fddb4b1799ff1ba34cb0c7633b4a278a0c53a7",
+        "balance": 8000.0,
+        "is_locked": false,
+        "failed_attempts": 0,
+        "transactions": [
+            "TXN-00011"
+        ],
+        "created_at": "2026-12-03 01:11:01"
     }
 }
