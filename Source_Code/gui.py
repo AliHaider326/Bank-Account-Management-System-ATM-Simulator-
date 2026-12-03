@@ -867,7 +867,10 @@ class WelcomeScreen(tk.Frame):
         self.app = app
 
         # Left: dark panel with the bank name and a summary of the rules
-        left = tk.Frame(self, bg=NAVY, width=430)
+        panel_width = 430
+        if app.settings.get("large_text"):
+            panel_width = int(panel_width * LARGE_TEXT_SCALE)     # room for the bigger title
+        left = tk.Frame(self, bg=NAVY, width=panel_width)
         left.pack(side="left", fill="y")
         left.pack_propagate(False)
         panel = tk.Frame(left, bg=NAVY)
